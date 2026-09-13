@@ -27,11 +27,11 @@ const MAX_SEATS = 1000;
 const ENTERPRISE_VALUE = MAX_SEATS + 1;
 
 const allowances = [
-  { id: "crm", icon: Database, label: "CRM records", perSeat: 1000, period: "" },
-  { id: "email", icon: Mail, label: "Emails", perSeat: 1000, period: "per month" },
-  { id: "calls", icon: Headphones, label: "Call minutes", perSeat: 200, period: "per month" },
-  { id: "chatbot", icon: Bot, label: "Chatbot conversations", perSeat: 100, period: "per month" },
-  { id: "conversations", icon: MessagesSquare, label: "Conversations", perSeat: 100, period: "excluding chatbot" },
+  { id: "crm", icon: Database, label: "CRM records", perSeat: 10000, period: "" },
+  { id: "email", icon: Mail, label: "Emails", perSeat: 2000, period: "per month" },
+  { id: "calls", icon: Headphones, label: "Call minutes", perSeat: 500, period: "per month" },
+  { id: "chatbot", icon: Bot, label: "Chatbot conversations", perSeat: 500, period: "per month" },
+  { id: "conversations", icon: MessagesSquare, label: "Conversations", perSeat: 500, period: "excluding chatbot" },
   { id: "ai", icon: Sparkles, label: "AI credits", perSeat: 5, period: "per month", money: true },
 ];
 
