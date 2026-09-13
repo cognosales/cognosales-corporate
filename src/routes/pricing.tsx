@@ -1,52 +1,73 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sparkles, Star, Check, Users, Mail, MessageSquare, Headphones, MessagesSquare, Bot, BarChart3, Zap } from "lucide-react";
+import {
+  Sparkles, Check, Users, Mail, Headphones, MessagesSquare, Bot, Database,
+  BarChart3, Plug, Package, Zap,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useMemo, useState } from "react";
+import { Slider } from "@/components/ui/slider";
+import { useState } from "react";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing - CognoSales" },
-      { name: "description", content: "Unified Suite at one flat price, or pick only the modules you need. Transparent CAD pricing with no per-seat fees." },
+      { name: "description", content: "Simple per-seat pricing for dealerships from $50 CAD per seat per month. Every seat includes CRM records, emails, call minutes, conversations and AI credits." },
       { property: "og:title", content: "CognoSales Pricing" },
-      { property: "og:description", content: "All-in-one Unified Suite or à la carte Custom Suite - your call." },
+      { property: "og:description", content: "From $50 CAD per seat per month. Every module included, with generous allowances on every seat." },
     ],
   }),
   component: PricingPage,
 });
 
-const unifiedFeatures = [
-  "CRM & Lead Management",
-  "Email Marketing & Campaigns",
-  "SMS Marketing & Automation",
-  "Calls & Dialer",
-  "Conversations (Unified Inbox)",
-  "AI Chatbot Builder",
-  "Analytics & Reporting",
-  "Integrations Marketplace",
-  "Inventory Management",
-  "Automation Builder",
-  "Priority Support",
-  "Unlimited Users",
+const ANNUAL_PRICE = 50;
+const MONTHLY_PRICE = 55;
+
+const MAX_SEATS = 1000;
+/** One past the max represents the "1000+" enterprise tier. */
+const ENTERPRISE_VALUE = MAX_SEATS + 1;
+
+const allowances = [
+  { id: "crm", icon: Database, label: "CRM records", perSeat: 1000, period: "" },
+  { id: "email", icon: Mail, label: "Emails", perSeat: 1000, period: "per month" },
+  { id: "calls", icon: Headphones, label: "Call minutes", perSeat: 200, period: "per month" },
+  { id: "chatbot", icon: Bot, label: "Chatbot conversations", perSeat: 100, period: "per month" },
+  { id: "conversations", icon: MessagesSquare, label: "Conversations", perSeat: 100, period: "excluding chatbot" },
+  { id: "ai", icon: Sparkles, label: "AI credits", perSeat: 5, period: "per month", money: true },
 ];
 
-const services = [
-  { id: "crm", icon: Users, name: "CRM", desc: "Lead management, pipeline tracking & customer profiles", price: 500 },
-  { id: "email", icon: Mail, name: "Email", desc: "Email campaigns, templates & automation", price: 300 },
-  { id: "sms", icon: MessageSquare, name: "SMS", desc: "SMS campaigns, inbox & compliance tools", price: 200 },
-  { id: "calls", icon: Headphones, name: "Calls", desc: "Dialer, call recording & analytics", price: 500 },
-  { id: "conversations", icon: MessagesSquare, name: "Conversations", desc: "Unified inbox across all channels", price: 100 },
-  { id: "chatbot", icon: Bot, name: "Chatbot", desc: "AI chatbot builder with live chat", price: 200 },
-  { id: "analytics", icon: BarChart3, name: "Analytics", desc: "Dashboards, reports & source tracking", price: 500 },
+const modules = [
+  { icon: Users, name: "CRM & Lead Management" },
+  { icon: Mail, name: "Email Marketing & Campaigns" },
+  { icon: Headphones, name: "Calls & Dialer" },
+  { icon: Bot, name: "AI & Live Chatbot" },
+  { icon: MessagesSquare, name: "Conversations (Unified Inbox)" },
+  { icon: BarChart3, name: "Analytics & Reporting" },
+  { icon: Package, name: "Vehicle Inventory Management" },
+  { icon: Plug, name: "Integrations Marketplace" },
 ];
+
+function money(value: number, isMoney?: boolean) {
+  return isMoney ? `$${value.toLocaleString()}` : value.toLocaleString();
+}
 
 function PricingPage() {
-  const [selected, setSelected] = useState<Record<string, boolean>>({});
-  const total = useMemo(
-    () => services.reduce((sum, s) => (selected[s.id] ? sum + s.price : sum), 0),
-    [selected],
-  );
-  const count = Object.values(selected).filter(Boolean).length;
+  const [billing, setBilling] = useState<"annual" | "monthly">("annual");
+  const [seatValue, setSeatValue] = useState(1);
+  const [draft, setDraft] = useState<string | null>(null);
+
+  const isEnterprise = seatValue > MAX_SEATS;
+  const seats = isEnterprise ? null : seatValue;
+  const perSeat = billing === "annual" ? ANNUAL_PRICE : MONTHLY_PRICE;
+  const monthly = seats === null ? null : seats * perSeat;
+
+  function commitDraft(raw: string) {
+    // strip separators, drop any decimal part, then keep digits only
+    const digits = raw.replace(/[,\s]/g, "").split(".")[0].replace(/[^0-9]/g, "");
+    setDraft(null);
+    if (digits === "") return;
+    const n = Number(digits);
+    setSeatValue(n > MAX_SEATS ? ENTERPRISE_VALUE : Math.max(n, 1));
+  }
 
   return (
     <>
@@ -57,130 +78,211 @@ function PricingPage() {
             <Zap className="h-3.5 w-3.5" /> Simple, transparent pricing
           </span>
           <h1 className="mt-6 font-display text-4xl font-bold leading-tight text-white md:text-6xl">
-            One price for everything. <br />
-            <span className="text-gradient">Or only what you need.</span>
+            ${ANNUAL_PRICE} CAD per seat. <br />
+            <span className="text-gradient">Everything included.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-white/75">
-            Unlimited users on every plan. No per-seat fees. Cancel anytime.
+            Built for dealerships. One price per seat, every module unlocked, and allowances that pool across your whole store.
           </p>
         </div>
       </section>
 
-      {/* PLANS */}
-      <section className="container mx-auto max-w-6xl px-4 py-16 md:py-20">
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Unified Suite */}
-          <div className="relative rounded-3xl bg-gradient-card p-8 shadow-elegant md:p-10">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-brand shadow-glow">
-                  <Sparkles className="h-6 w-6 text-brand-foreground" />
-                </span>
-                <div>
-                  <h2 className="font-display text-2xl font-semibold">Unified Suite</h2>
-                  <p className="text-sm text-muted-foreground">Everything you need, one price</p>
-                </div>
-              </div>
-              <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-medium text-primary">Best Value</span>
-            </div>
-
-            <div className="mt-6 flex items-baseline gap-2">
-              <span className="font-display text-5xl font-bold md:text-6xl">$2,000</span>
-              <span className="text-sm text-muted-foreground">CAD/mo</span>
-            </div>
-            <p className="mt-2 text-sm font-medium text-primary">
-              Billed annually at $24,000 CAD/year
+      {/* ── SECTION 1: build your plan ───────────────────────────── */}
+      <section className="container mx-auto max-w-4xl px-4 py-16 md:py-20">
+        <div className="rounded-3xl bg-gradient-card p-6 shadow-elegant md:p-10">
+          {/* Seat-sizing headline */}
+          <div className="text-center">
+            <h2 className="font-display text-xl font-semibold md:text-2xl">
+              Pay only for the seats you need
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+              Scale your plan to match your team - nothing sits unused.
             </p>
-
-            <Link to="/contact" className="mt-6 block">
-              <Button size="lg" className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90">
-                <Zap className="h-4 w-4" /> Get Started
-              </Button>
-            </Link>
-
-            <div className="mt-8 border-t border-border pt-6">
-              <h3 className="text-sm font-semibold">Everything included:</h3>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {unifiedFeatures.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
-                      <Check className="h-3 w-3" />
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
-          {/* Custom Suite */}
-          <div className="relative rounded-3xl bg-gradient-card p-8 shadow-elegant md:p-10">
-            <div className="flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/15">
-                <Star className="h-6 w-6 text-accent" />
-              </span>
-              <div>
-                <h2 className="font-display text-2xl font-semibold">Custom Suite</h2>
-                <p className="text-sm text-muted-foreground">Pick only what you need</p>
-              </div>
-            </div>
-
-            <div className="mt-6 flex items-baseline gap-2">
-              <span className="font-display text-5xl font-bold md:text-6xl">${total.toLocaleString()}</span>
-              <span className="text-sm text-muted-foreground">CAD/mo</span>
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {count === 0 ? "Select services below to see pricing" : `${count} service${count > 1 ? "s" : ""} selected`}
-            </p>
-
-            <div className="mt-6 space-y-3">
-              {services.map((s) => {
-                const isOn = !!selected[s.id];
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSelected((p) => ({ ...p, [s.id]: !p[s.id] }))}
-                    className={`flex w-full items-center gap-4 rounded-xl border p-4 text-left transition-smooth ${
-                      isOn
-                        ? "border-primary bg-primary/5 shadow-card"
-                        : "border-border bg-card/40 hover:border-primary/40 hover:bg-card"
-                    }`}
-                  >
-                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg ${isOn ? "bg-gradient-brand text-brand-foreground" : "bg-muted text-muted-foreground"}`}>
-                      <s.icon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-medium">{s.name}</div>
-                      <div className="truncate text-xs text-muted-foreground">{s.desc}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-semibold">${s.price}</div>
-                      <div className="text-xs text-muted-foreground">/mo</div>
-                    </div>
-                    <span
-                      aria-hidden
-                      className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${
-                        isOn ? "border-primary bg-primary" : "border-border bg-background"
-                      }`}
-                    >
-                      {isOn && <Check className="h-3 w-3 text-primary-foreground" />}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <Link to="/contact" className="mt-6 block">
-              <Button
-                size="lg"
-                disabled={count === 0}
-                className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90 disabled:opacity-50"
+          {/* Billing toggle */}
+          <div className="mt-8 flex justify-center">
+            <div role="group" aria-label="Billing period" className="inline-flex rounded-full border border-border bg-card/60 p-1">
+              <button
+                type="button"
+                aria-pressed={billing === "annual"}
+                onClick={() => setBilling("annual")}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-smooth ${
+                  billing === "annual"
+                    ? "bg-gradient-brand text-brand-foreground shadow-glow"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
               >
-                Subscribe ({count} {count === 1 ? "service" : "services"})
+                Yearly
+                <span className={billing === "annual" ? "ml-2 text-xs opacity-90" : "ml-2 text-xs text-primary"}>
+                  Save ${(MONTHLY_PRICE - ANNUAL_PRICE) * 12}/seat
+                </span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={billing === "monthly"}
+                onClick={() => setBilling("monthly")}
+                className={`rounded-full px-5 py-2 text-sm font-medium transition-smooth ${
+                  billing === "monthly"
+                    ? "bg-gradient-brand text-brand-foreground shadow-glow"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Monthly
+              </button>
+            </div>
+          </div>
+
+          {/* Seat picker */}
+          <div className="mt-10">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="text-sm font-medium text-muted-foreground">How many seats?</span>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  aria-label="Seat count"
+                  value={draft ?? (isEnterprise ? "1000+" : String(seatValue))}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onBlur={(e) => commitDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      commitDraft((e.target as HTMLInputElement).value);
+                      (e.target as HTMLInputElement).blur();
+                    }
+                  }}
+                  className="w-24 rounded-lg border border-border bg-background px-3 py-1.5 text-right font-display text-xl font-bold tabular-nums outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                />
+                <span className="text-sm text-muted-foreground">
+                  {!isEnterprise && seatValue === 1 ? "seat" : "seats"}
+                </span>
+              </div>
+            </div>
+
+            <Slider
+              className="mt-4"
+              aria-label="Number of seats"
+              value={[seatValue]}
+              onValueChange={([next]) => {
+                setDraft(null);
+                setSeatValue(next);
+              }}
+              min={1}
+              max={ENTERPRISE_VALUE}
+              step={1}
+            />
+            <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+              <span>1</span>
+              <span>250</span>
+              <span>500</span>
+              <span>750</span>
+              <span>1000+</span>
+            </div>
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              Drag for a rough number, type an exact one, or nudge the slider with your arrow keys.
+            </p>
+          </div>
+
+          {/* Price */}
+          <div className="mt-10 rounded-2xl border border-border bg-card/40 p-6 text-center md:p-8">
+            {isEnterprise ? (
+              <>
+                <div className="font-display text-4xl font-bold md:text-5xl">Custom pricing</div>
+                <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
+                  Teams above 1,000 seats get volume rates, tailored allowances and a dedicated success manager.
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="flex items-baseline justify-center gap-2">
+                  <span className="font-display text-5xl font-bold md:text-6xl">${monthly?.toLocaleString()}</span>
+                  <span className="text-sm text-muted-foreground">CAD/month</span>
+                </div>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  {seats?.toLocaleString()} {seats === 1 ? "seat" : "seats"} &times; ${perSeat}/month
+                  {billing === "annual"
+                    ? ` - billed yearly at $${((monthly ?? 0) * 12).toLocaleString()} CAD`
+                    : " - billed monthly"}
+                </p>
+                {billing === "monthly" && (
+                  <p className="mt-1 text-sm font-medium text-primary">
+                    Switch to yearly and save ${(((MONTHLY_PRICE - ANNUAL_PRICE) * 12) * (seats ?? 0)).toLocaleString()} CAD a year
+                  </p>
+                )}
+              </>
+            )}
+
+            <Link to="/contact" className="mx-auto mt-6 block max-w-xs">
+              <Button size="lg" className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90">
+                <Zap className="h-4 w-4" /> {isEnterprise ? "Talk to sales" : "Get Started"}
               </Button>
             </Link>
           </div>
+
+          {/* Allowances */}
+          <div className="mt-10 border-t border-border pt-8">
+            <h2 className="text-center font-display text-lg font-semibold">
+              {isEnterprise ? "Your allowances" : seats === 1 ? "What you get" : `What ${seats?.toLocaleString()} seats get you`}
+            </h2>
+            <p className="mt-1 text-center text-sm text-muted-foreground">
+              Allowances pool across your team.
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {allowances.map((a) => (
+                <div key={a.id} className="rounded-xl border border-border bg-card/40 p-4 text-center">
+                  <span className="mx-auto grid h-10 w-10 place-items-center rounded-lg bg-gradient-brand text-brand-foreground">
+                    <a.icon className="h-5 w-5" />
+                  </span>
+                  <div className="mt-3 font-display text-2xl font-bold">
+                    {isEnterprise ? "Custom" : money(a.perSeat * (seats ?? 0), a.money)}
+                  </div>
+                  <div className="text-sm font-medium">{a.label}</div>
+                  <div className="mt-0.5 text-xs text-muted-foreground">
+                    {a.period}
+                    {!isEnterprise && (seats ?? 0) > 1 && (
+                      <>
+                        {a.period ? " · " : ""}
+                        {money(a.perSeat, a.money)} per seat
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-6 text-center text-xs text-muted-foreground">
+              Need more than your plan includes? Top-ups are available at any time - you are never hard-stopped mid-campaign.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SECTION 2: what's included ───────────────────────────── */}
+      <section className="container mx-auto max-w-4xl px-4 pb-20">
+        <div className="rounded-3xl bg-gradient-card p-6 shadow-elegant md:p-10">
+          <div className="text-center">
+            <h2 className="font-display text-2xl font-semibold">Every module, every plan</h2>
+            <p className="mt-1 text-sm text-muted-foreground">No tiers, no feature gates - every seat gets all of it.</p>
+          </div>
+
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            {modules.map((m) => (
+              <li key={m.name} className="flex items-center gap-3 rounded-xl border border-border bg-card/40 p-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/15 text-primary">
+                  <m.icon className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-medium">{m.name}</span>
+                <Check className="ml-auto h-4 w-4 shrink-0 text-primary" />
+              </li>
+            ))}
+          </ul>
+
+          <Link to="/contact" className="mx-auto mt-8 block max-w-xs">
+            <Button size="lg" className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90">
+              <Zap className="h-4 w-4" /> Get Started
+            </Button>
+          </Link>
         </div>
 
         <p className="mt-10 text-center text-sm text-muted-foreground">

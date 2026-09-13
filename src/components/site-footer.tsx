@@ -14,17 +14,17 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-              The AI-native customer engagement platform. Talk to your data, act on the answers, sell more.
+              The AI-native platform for car dealerships. Talk to your data, act on the answers, sell more units.
             </p>
           </div>
           <div>
             <h4 className="text-sm font-semibold text-foreground">Product</h4>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>CRM</li>
-              <li>Analytics</li>
               <li>Inventory</li>
+              <li>Analytics</li>
               <li>Chatbot</li>
-              <li>Email & SMS</li>
+              <li>Email & Calls</li>
             </ul>
           </div>
           <div>
