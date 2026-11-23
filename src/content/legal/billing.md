@@ -11,7 +11,7 @@ summary: How CognoSales charges for plans and usage in Canadian dollars, and how
 
 This Billing, Refunds and Cancellation Policy ("**Billing Policy**") explains how COGNOSALES CANADA INC. ("**CognoSales**", "**we**" or "**us**") charges for the Services, and how cancellations and refunds work. It is part of our [Terms of Service](/legal/terms) (the "**Terms**"). Words defined in the Terms, such as Customer, Users, Seat, Services, Subscription, Account Owner, AI Features and Order, have the same meaning here. "**You**" means the Customer.
 
-If this Billing Policy conflicts with the Terms about fees, billing, cancellation or refunds, this Billing Policy governs, unless an Order expressly says otherwise. We may change this Billing Policy as the Terms describe; price changes follow section 7.
+If this Billing Policy conflicts with the Terms about fees, billing, cancellation or refunds, this Billing Policy governs, unless an Order expressly says otherwise. If something shown on our pricing page, other than a price, conflicts with this Billing Policy, this Billing Policy governs. We may change this Billing Policy as the Terms describe; price changes follow section 7.
 
 In short:
 
@@ -28,7 +28,7 @@ This summary does not replace the sections below.
 
 All prices are in Canadian dollars (CAD). The prices that apply to you are the prices shown at checkout or on our pricing page when you subscribe or change your plan, or the prices in an Order.
 
-A plan is priced either per plan (a set price for the modules you choose) or per Seat, as shown at checkout. If your plan is priced per Seat, you pay for each Seat for each billing period, and adding or removing Seats is a plan change under section 6.
+Plans are priced per Seat, and every module is included. You pay for each Seat for each billing period. Section 6.2 explains what a Seat is and how adding or removing one is charged.
 
 Monthly and annual prices may differ. An annual price covers 12 months of service and is billed in advance.
 
@@ -48,7 +48,7 @@ You enter a payment method at checkout, which is handled by our payment processo
 
 ### 3.3 When your trial ends
 
-Your trial ends 14 days after you complete checkout. The checkout page shows the trial and the price you will pay when it ends. We do not promise to send a reminder before your trial ends, so please note the date.
+Your trial ends 14 days after you complete checkout. The checkout page shows the trial and the price of one Seat. When the trial ends, we charge for every Seat your dealership has at that time (section 6.2). We do not promise to send a reminder before your trial ends, so please note the date.
 
 ### 3.4 Charges during the trial
 
@@ -70,7 +70,7 @@ You pay by card or another payment method offered at checkout, or by another met
 
 ### 4.3 Invoices and receipts
 
-Invoices and receipts are sent by email to the billing email address on your account, which is the Account Owner's email address unless you ask us to change it. Contact us at {{SUPPORT_EMAIL}} if you need a copy of an invoice or need to update your billing details or payment method.
+Invoices and receipts are sent by email to the billing email address on your account, which is the email address of the person who started the Subscription unless you ask us to change it. If ownership of your dealership is transferred, ask us to update it. Contact us at {{SUPPORT_EMAIL}} if you need a copy of an invoice or need to update your billing details or payment method.
 
 ### 4.4 Failed payments
 
@@ -96,21 +96,23 @@ Each plan includes $120 CAD of call usage per billing period, and the free trial
 
 If your plan includes Inventory, it includes a monthly allowance of credits for paid vehicle data and market data lookups, such as competitor lookups, build data decodes, window stickers, market data and appraisals. The app shows your allowance, how many credits each kind of lookup uses, and your remaining balance. The allowance renews on the 1st of each month in your dealership's time zone. Unused credits do not carry over, have no cash value, and cannot be refunded, transferred or exchanged. When your credits run out, those lookups are unavailable until the allowance renews. If a lookup fails, its credits are returned. A reduction in your allowance, or an increase in the credits a lookup uses, is a price change under section 7.
 
-### 5.5 Plan limits
+### 5.5 Allowances
 
-Your plan may include usage limits for some modules, such as a number of emails a month, shown in **Account → Credits & Upgrade**. When you reach a limit, new usage of that feature is blocked until the limit resets. We do not charge overage for these limits.
+Your plan includes allowances for CRM records, emails sent a month, chatbot conversations a month and inbox conversations a month (not counting chatbot conversations). Each Seat adds the per-Seat amounts shown on our pricing page, and your whole dealership shares the total. Monthly allowances start again on the 1st of each month (UTC). You can see your usage in **Account → Credits & Upgrade**. If your dealership goes over an allowance, nothing is blocked and we do not charge for the extra use. If we start charging for use above an allowance, or reduce an allowance, we will treat it as a price change under section 7. Call usage (section 5.3) and inventory credits (section 5.4) work differently, as those sections explain.
 
 ### 5.6 Third-party charges
 
 Third-Party Services you connect may charge you directly under their own terms, for example for WhatsApp messages sent through your own WhatsApp Business account, or for advertising. Those charges are not part of our fees.
 
-## 6. Changing plans
+## 6. Changing your billing and Seats
 
-The Account Owner can change your plan in **Account → Credits & Upgrade** by selecting **Change Plan** (or **Add** beside a tool under Add More Tools) and then choosing the new plan.
+### 6.1 Monthly or annual billing
 
-A plan change takes effect right away, and we adjust your charges pro rata for the rest of the current billing period. If the new plan costs more, the prorated difference is charged on your next invoice, or right away if you switch between monthly and annual billing. If the new plan costs less, the prorated difference is credited against your future invoices; credits are not paid out in cash.
+The Account Owner can switch between monthly and annual billing at any time in **Account → Credits & Upgrade**. The switch takes effect right away, your Seats stay the same, and we adjust your charges pro rata for the rest of the current billing period. If the new billing costs more for that period, you pay the prorated difference; if it costs less, the prorated difference is credited against your future invoices. Credits are not paid out in cash.
 
-If you switch between monthly and annual billing, a new billing period starts on the day of the switch. If you remove a module, you lose access to it right away.
+### 6.2 Seats
+
+Your dealership has one Seat for each person listed in **Account → Access Management**, including the Account Owner and people who have been invited but haven't accepted yet. A person who belongs to two dealerships uses a Seat in each. Seats are added and removed automatically: inviting someone adds a Seat, and removing someone, or someone leaving the dealership, removes one. The Account Owner and Admins can invite and remove people, so an Admin can add Seats to your bill. When a Seat is added, we charge the prorated price for the rest of the current billing period right away (on an annual plan, for the rest of the paid year). When a Seat is removed, we do not refund or credit the rest of the billing period; you pay for one Seat fewer from your next invoice.
 
 ## 7. Price changes
 
@@ -158,7 +160,7 @@ To stop billing, use **Cancel Subscription**. Deleting a dealership in the app (
 
 ### 8.9 Subscribing again
 
-You can subscribe again later from our pricing page. A dealership that has already had a free trial does not get another one.
+You can subscribe again later from our pricing page. Subscribing again creates a new dealership in the app, and the data of the cancelled dealership is not moved into it, so export what you need first (section 8.7). We may refuse a second free trial (section 3.1).
 
 ## 9. Refunds
 

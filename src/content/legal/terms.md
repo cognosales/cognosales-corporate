@@ -78,9 +78,9 @@ In the Agreement:
 - **Help Center** means our guides at [app.cognosales.com/docs](https://app.cognosales.com/docs).
 - **Market Data** means vehicle data and market data that we license from third parties or obtain from public or open sources and make available in the Services, such as decoded build data, specifications, window stickers, market prices and competitor listings.
 - **Order** means an order form or other document signed by you and us that refers to these Terms.
-- **Seat** means the right of one named User to sign in to and use the Services for your dealership.
+- **Seat** means one person's access to the Services for one dealership. Each person listed in **Account → Access Management** for a dealership, including the Account Owner and people who have been invited but haven't accepted yet, uses one Seat (section 4.3).
 - **Services** means the CognoSales software-as-a-service platform at app.cognosales.com, including the CRM, email marketing, calls, conversations, website chatbot, analytics, inventory and related features, text messages (SMS) where we offer them, our API and webhooks, the Help Center and our support, as they change from time to time under section 15.
-- **Subscription** means your plan for the Services, including any free trial, with the modules, billing cycle and any Seats you choose at checkout, in the app or in an Order.
+- **Subscription** means your plan for the Services, including any free trial, with the billing cycle and the number of Seats set at checkout, in the app or in an Order.
 - **Third-Party Services** means products, services, platforms and websites that we do not provide and that you choose to connect to or use with the Services, such as Meta's Facebook, Instagram and WhatsApp, Google services, Microsoft Outlook, vehicle marketplaces, automation tools and your own website.
 - **Usage Data** means information about how the Services are used and perform, such as logs, error reports, feature use, usage counts (for example, how many Users, leads, vehicles or messages you have, but not their contents) and billing records.
 - **Users** means the individuals you allow to use the Services for your dealership, such as your employees and contractors.
@@ -100,11 +100,11 @@ You decide who your Users are and what they can access. Each dealership has one 
 - **Admin:** full access to every module in your plan (modules are called tools in Access Management), and can invite Users and manage their access; or
 - **Member:** access set tool by tool. For each tool, a Member has either no access or Read access, and with Read access may also be given any of Create, Update and Delete. The Viewer (Read only), Editor (Read, Create and Update) and Full (all four) presets set these choices in one step.
 
-Only the Account Owner can change or cancel your plan, delete the dealership or transfer ownership in the app.
+Only the Account Owner can switch between monthly and annual billing, cancel your Subscription, delete the dealership or transfer ownership in the app. Inviting or removing Users changes the number of Seats you pay for (section 4.3).
 
 ### 4.3 Seats
 
-Each User must have their own login. A login or Seat is for one named person and must not be shared. If your plan is priced per Seat, you need a Seat for each User, and you must not have more Users than the Seats you have paid for. When a User leaves or no longer needs access, you may remove them and give their Seat to someone else, but you must not reassign Seats to let more people use the Services than you have paid for. Your plan may also limit the number of Users, as shown at checkout or on our pricing page.
+Each User must have their own login. A login or Seat is for one named person and must not be shared. You pay for one Seat for each person listed in **Account → Access Management** for your dealership, including the Account Owner and people who have been invited but haven't accepted yet. Seats are added and removed automatically when the Account Owner or an Admin invites or removes someone, and the Billing Policy explains how added and removed Seats are charged. A dealership can have up to 10 Admins, and the Services may set other limits shown in the app or on our pricing page.
 
 ### 4.4 Your responsibility for Users and credentials
 

@@ -68,7 +68,7 @@ If we learn of a security incident affecting personal information, we will:
 Security is shared. Please:
 
 - use a strong password that you don't use anywhere else;
-- remove Users who leave your dealership, and reassign their Seats;
+- remove Users who leave your dealership;
 - make a User an Admin only if they need full access, and give each Member access only to the tools they need;
 - keep your API keys secret, and replace a key if it may have been exposed;
 - review your connected apps and integrations regularly, and disconnect the ones you no longer use;
