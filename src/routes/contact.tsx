@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Mail, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -112,6 +112,17 @@ function ContactPage() {
             >
               {submitting ? "Sending…" : "Send message"}
             </Button>
+            <p className="mt-3 text-center text-xs text-muted-foreground">
+              We use your details only to reply to your message. See our{" "}
+              <Link
+                to="/legal/$doc"
+                params={{ doc: "privacy" }}
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Privacy Policy
+              </Link>
+              .
+            </p>
           </form>
         </div>
       </section>

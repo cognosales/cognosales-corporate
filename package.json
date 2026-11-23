@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
+    "prebuild": "bun src/lib/legal/check-content.ts",
     "build": "vite build",
     "build:dev": "vite build",
     "start": "bun start.js",

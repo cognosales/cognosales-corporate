@@ -4,6 +4,7 @@ import {
   BarChart3, Plug, Package, Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { APP_REGISTER_URL } from "@/lib/app-links";
 import { Slider } from "@/components/ui/slider";
 import { useState } from "react";
 
@@ -212,11 +213,25 @@ function PricingPage() {
               </>
             )}
 
-            <Link to="/contact" className="mx-auto mt-6 block max-w-xs">
-              <Button size="lg" className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90">
-                <Zap className="h-4 w-4" /> {isEnterprise ? "Talk to sales" : "Get Started"}
-              </Button>
-            </Link>
+            {isEnterprise ? (
+              <Link to="/contact" className="mx-auto mt-6 block max-w-xs">
+                <Button
+                  size="lg"
+                  className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90"
+                >
+                  <Zap className="h-4 w-4" /> Talk to sales
+                </Button>
+              </Link>
+            ) : (
+              <a href={APP_REGISTER_URL} className="mx-auto mt-6 block max-w-xs">
+                <Button
+                  size="lg"
+                  className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90"
+                >
+                  <Zap className="h-4 w-4" /> Get Started
+                </Button>
+              </a>
+            )}
           </div>
 
           {/* Allowances */}
@@ -278,11 +293,11 @@ function PricingPage() {
             ))}
           </ul>
 
-          <Link to="/contact" className="mx-auto mt-8 block max-w-xs">
+          <a href={APP_REGISTER_URL} className="mx-auto mt-8 block max-w-xs">
             <Button size="lg" className="w-full bg-gradient-brand text-brand-foreground shadow-glow hover:opacity-90">
               <Zap className="h-4 w-4" /> Get Started
             </Button>
-          </Link>
+          </a>
         </div>
 
         <p className="mt-10 text-center text-sm text-muted-foreground">
