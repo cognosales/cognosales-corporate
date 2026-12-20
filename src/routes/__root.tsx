@@ -39,6 +39,7 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@CognoSales" },
+      { name: "facebook-domain-verification", content: "88ka7c1tm4a2cikcdc2flj79au5nkz" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

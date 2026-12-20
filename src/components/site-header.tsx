@@ -1,9 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import logo from "@/assets/cognosales-logo.png";
-import { APP_PRICING_URL, APP_REGISTER_URL } from "@/lib/app-links";
+import { APP_LOGIN_URL, APP_PRICING_URL, APP_REGISTER_URL } from "@/lib/app-links";
+
+// Header call-to-action buttons, shared by the desktop bar and the mobile menu.
+const loginButtonClass =
+  "h-9 rounded-full border border-border bg-white px-4 text-sm font-medium text-foreground/80 shadow-none transition-smooth hover:border-primary/30 hover:bg-primary/5 hover:text-primary";
+const getStartedButtonClass =
+  "group h-9 rounded-full bg-gradient-brand px-5 text-sm font-semibold text-brand-foreground shadow-[0_6px_18px_-6px_oklch(0.6_0.18_250/0.55)] transition-smooth hover:-translate-y-px hover:shadow-glow hover:brightness-110";
 
 type NavItem = { to: "/" | "/about" | "/contact"; label: string } | { href: string; label: string };
 
@@ -50,12 +57,16 @@ export function SiteHeader() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <a href={APP_REGISTER_URL}>
-            <Button size="sm" className="bg-gradient-brand text-brand-foreground hover:opacity-90">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <Button asChild variant="outline" className={loginButtonClass}>
+            <a href={APP_LOGIN_URL}>Log in</a>
+          </Button>
+          <Button asChild className={getStartedButtonClass}>
+            <a href={APP_REGISTER_URL}>
               Get started
-            </Button>
-          </a>
+              <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </Button>
         </div>
 
         <button
@@ -92,11 +103,19 @@ export function SiteHeader() {
                 </Link>
               ),
             )}
-            <a href={APP_REGISTER_URL} onClick={() => setOpen(false)}>
-              <Button size="sm" className="mt-2 w-full bg-gradient-brand text-brand-foreground">
-                Get started
+            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border pt-3">
+              <Button asChild variant="outline" className={cn(loginButtonClass, "h-10 w-full")}>
+                <a href={APP_LOGIN_URL} onClick={() => setOpen(false)}>
+                  Log in
+                </a>
               </Button>
-            </a>
+              <Button asChild className={cn(getStartedButtonClass, "h-10 w-full")}>
+                <a href={APP_REGISTER_URL} onClick={() => setOpen(false)}>
+                  Get started
+                  <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+                </a>
+              </Button>
+            </div>
           </nav>
         </div>
       )}
